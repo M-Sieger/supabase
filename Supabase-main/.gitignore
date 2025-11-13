@@ -1,0 +1,48 @@
+
+# Ignore all node_modules folders
+node_modules/
+supabase/functions/node_modules/
+supabase-user-management/node_modules/
+
+
+# Ignore all JS files in supabase/functions (no exceptions needed now)
+supabase/functions/*.js
+
+
+# Ignore node_modules and config files
+supabase/functions/package-lock.json
+supabase/functions/package.json
+supabase-user-management/package-lock.json
+supabase-user-management/package.json
+
+
+# Ignore environment variables and dotenv artifacts
+supabase/functions/.env
+supabase/functions/.env.*
+supabase-user-management/.env
+supabase-user-management/.env.*
+supabase/functions/.env.local
+supabase/functions/.env.development
+supabase/functions/.env.production
+supabase-user-management/.env.local
+supabase-user-management/.env.development
+supabase-user-management/.env.production
+
+
+# Ignore dotenv backup and temp files
+supabase/functions/.env.*.bak
+supabase/functions/.env.*.example
+supabase-user-management/.env.*.bak
+supabase-user-management/.env.*.example
+
+# Ignore editor and OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.tmp
+*.log
+
+# Ignore temporary files and folders
+.temp/
+.temp/*

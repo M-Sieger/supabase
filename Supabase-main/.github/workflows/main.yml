@@ -1,0 +1,26 @@
+name: Update Supabase User Role
+
+on:
+  workflow_dispatch:
+    inputs:
+      email:
+        description: 'User Email'
+        required: true
+      role:
+        description: 'Custom Role'
+        required: true
+
+jobs:
+  update-role:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --prefix supabase-user-management @supabase/supabase-js
+      - run: node supabase-user-management/UpdateUserRoleAction.js ${{ github.event.inputs.email }} ${{ github.event.inputs.role }}
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      - run: echo "Role updated successfully for ${{ github.event.inputs.email }} to ${{ github.event.inputs.role }}"

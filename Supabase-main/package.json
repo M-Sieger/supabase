@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "@supabase/supabase-js": "^2.50.3",
+    "dotenv": "^17.0.1"
+  },
+  "devDependencies": {
+    "supabase": "^2.51.0"
+  }
+}
